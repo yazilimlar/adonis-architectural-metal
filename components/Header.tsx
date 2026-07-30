@@ -3,10 +3,10 @@
 import { useLocale, type Locale } from "@/components/LocaleProvider";
 
 const labels = {
-  tr: { collections: "Koleksiyonlar", projects: "Projeler", custom: "Özel Tasarım", capabilities: "Yetkinlikler", about: "Hakkımızda", quote: "Teklif İste" },
-  en: { collections: "Collections", projects: "Projects", custom: "Custom Design", capabilities: "Capabilities", about: "About", quote: "Request a Quote" },
-  de: { collections: "Kollektionen", projects: "Projekte", custom: "Sonderanfertigung", capabilities: "Kompetenzen", about: "Über uns", quote: "Angebot anfragen" },
-  ru: { collections: "Коллекции", projects: "Проекты", custom: "Индивидуальный дизайн", capabilities: "Возможности", about: "О нас", quote: "Запросить предложение" }
+  tr: { collections: "Koleksiyonlar", projects: "Projeler", custom: "Özel Tasarım", capabilities: "Yetkinlikler", about: "Hakkımızda", experience: "Deneyim", quote: "Teklif İste" },
+  en: { collections: "Collections", projects: "Projects", custom: "Custom Design", capabilities: "Capabilities", about: "About", experience: "Experience", quote: "Request a Quote" },
+  de: { collections: "Kollektionen", projects: "Projekte", custom: "Sonderanfertigung", capabilities: "Kompetenzen", about: "Über uns", experience: "Erlebnis", quote: "Angebot anfragen" },
+  ru: { collections: "Коллекции", projects: "Проекты", custom: "Индивидуальный дизайн", capabilities: "Возможности", about: "О нас", experience: "Опыт", quote: "Запросить предложение" }
 } as const;
 
 const languageOptions: Array<{ value: Locale; label: string }> = [
@@ -20,21 +20,22 @@ export function Header() {
   const { locale, setLocale } = useLocale();
   const t = labels[locale];
   const links = [
-    [t.collections, "collections"],
-    [t.projects, "projects"],
-    [t.custom, "custom-design"],
-    [t.capabilities, "materials"],
-    [t.about, "about"]
+    [t.collections, "/#collections"],
+    [t.projects, "/#projects"],
+    [t.custom, "/#custom-design"],
+    [t.capabilities, "/#materials"],
+    [t.about, "/#about"],
+    [t.experience, "/experience"]
   ] as const;
 
   return (
     <header className="siteHeader">
-      <a className="brand" href="#top" aria-label="Adonis Architectural Metal">
+      <a className="brand" href="/" aria-label="Adonis Architectural Metal">
         <span className="brandMark">A</span>
         <span><strong>ADONIS</strong><small>ARCHITECTURAL METAL</small></span>
       </a>
       <nav aria-label="Main navigation">
-        {links.map(([label, target]) => <a key={target} href={`#${target}`}>{label}</a>)}
+        {links.map(([label, href]) => <a key={href} href={href}>{label}</a>)}
       </nav>
       <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
         <select
@@ -45,7 +46,7 @@ export function Header() {
         >
           {languageOptions.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}
         </select>
-        <a className="button buttonSmall" href="#contact">{t.quote}</a>
+        <a className="button buttonSmall" href="/#contact">{t.quote}</a>
       </div>
     </header>
   );
